@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     env:
       DEPLOY_KEY: ${{ secrets.CROSS_REPO_PUSH_KEY }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -99,7 +99,7 @@ jobs:
           path: |
             ~/Library/Developer/Xcode/DerivedData
             ~/Library/Caches/org.swift.swiftpm
-          key: xcode-build-cache-${{ github.ref_name }}-${{ github.sha }}
+          key: xcode-build-cache-${{ runner.arch }}-${{ github.ref_name }}-${{ github.sha }}
 
       - name: Restore Cache (last)
         if: >
@@ -111,7 +111,7 @@ jobs:
           path: |
             ~/Library/Developer/Xcode/DerivedData
             ~/Library/Caches/org.swift.swiftpm
-          key: xcode-build-cache-${{ github.ref_name }}-
+          key: xcode-build-cache-${{ runner.arch }}-${{ github.ref_name }}-
 
       # --------------------------------------------------
       # build and test
@@ -165,7 +165,7 @@ jobs:
           path: |
             ~/Library/Developer/Xcode/DerivedData
             ~/Library/Caches/org.swift.swiftpm
-          key: xcode-build-cache-${{ github.ref_name }}-${{ github.sha }}
+          key: xcode-build-cache-${{ runner.arch }}-${{ github.ref_name }}-${{ github.sha }}
 
       - name: Tests Run
         if: >
