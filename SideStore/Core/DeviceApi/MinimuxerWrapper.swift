@@ -193,7 +193,16 @@ func fetchUDID(useStatic: Bool = false) async throws -> String? {
     return "XXXXX-XXXX-XXXXX-XXXX"
     #else
     debugLog("[SideStore] fetchUDID() invoked")
-    if let udid = try? await Minimuxer.shared.fetchUDID(), !udid.isEmpty, udid != "XXXXX-XXXX-XXXXX-XXXX" {
+    let deviceUDID: String?
+    do {
+        deviceUDID = try await Minimuxer.shared.fetchUDID()
+    } catch {
+        if useStatic {
+            return PairingFileManager.shared.pairingUDID
+        }
+        throw error
+    }
+    if let udid = deviceUDID, !udid.isEmpty, udid != "XXXXX-XXXX-XXXXX-XXXX" {
         return udid
     }
     if useStatic {
